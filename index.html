@@ -106,7 +106,7 @@ body.stk #side .nb{flex-direction:column;gap:6px;padding:8px 10px;align-items:ce
 body.nopad #pad{display:none}
 body.land.nopad #app{grid-template-columns:0 0 minmax(0,1fr) 0 0;column-gap:0}
 body.nopad main{touch-action:none}
-#gHint{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:var(--card,#1f222d);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:15px;font-weight:700;z-index:4;pointer-events:none;transition:opacity .6s;white-space:nowrap}
+#gHint{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 56px);transform:translateX(-50%);background:var(--card,#1f222d);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:8px 14px;font-size:15px;font-weight:700;z-index:4;pointer-events:none;transition:opacity .6s;white-space:nowrap}
 body.ovl main{position:relative}
 body.ovl #oppBox{position:absolute;opacity:.9;pointer-events:none;z-index:2}
 body.ovl #oppName{position:absolute;left:4px;top:2px;font-size:12px}
@@ -594,8 +594,8 @@ const TH=[
 {n:'墨綠',bg:['#1e2c25','#121b17'],jar:['#1b2822','#213029'],rim:['#8fb59c','#c9b27f'],dot:'rgba(255,255,255,.045)',v:'deep:#16211c;ink:#e3e6da;mut:#a3ab9f;gold:#d9c48a;tl:#93c4a8;line:rgba(255,255,255,.10);glass:rgba(255,255,255,.05);btn:#24332c;btnsh:#0d1411;btnink:#d8dccf;dr:#b87a5f;card:#1c2923;big:#87b99b;bigink:#0f1f16;bigsh:#4c6e58;alt:#2a3a32;altsh:#0d1411;h1:#e1d9b8;nxf:rgba(0,0,0,.2);ov:rgba(6,10,8,.7)'},
 {n:'暖棕',bg:['#2a221c','#16120f'],jar:['#2a221c','#31281f'],rim:['#b9a27c','#c8907a'],dot:'rgba(255,235,210,.05)',v:'deep:#1d1814;ink:#eee2d0;mut:#b3a594;gold:#e0b979;tl:#a9c3a0;line:rgba(255,235,210,.10);glass:rgba(255,235,210,.05);btn:#33291f;btnsh:#120e0a;btnink:#e8dcc8;dr:#b86f55;card:#2a221b;big:#c9a46a;bigink:#241808;bigsh:#7a5f36;alt:#3a2f25;altsh:#120e0a;h1:#f0dcb8;nxf:rgba(0,0,0,.25);ov:rgba(12,9,6,.7)'},
 {n:'華麗'}];
-const opt={guide:true,hand:0,eye:true,theme:0,lay:2,pad:true};const LAY=['左右並排','上下錯開','我大對手小','對手小視窗'];
-try{const o=JSON.parse(localStorage.getItem('zz6opt')||'{}');if(typeof o.guide==='boolean')opt.guide=o.guide;if([0,1,2].includes(o.hand))opt.hand=o.hand;if(typeof o.eye==='boolean')opt.theme=o.eye?0:4;if(o.theme>=0&&o.theme<TH.length)opt.theme=o.theme|0;if([0,1,2,3].includes(o.lay))opt.lay=o.lay;if(typeof o.pad==='boolean')opt.pad=o.pad}catch(e){}
+const opt={guide:true,hand:0,eye:true,theme:0,lay:3,pad:true,lv:2};const LAY=['左右並排','上下錯開','我大對手小','對手小視窗'];
+try{const o=JSON.parse(localStorage.getItem('zz6opt')||'{}');if(typeof o.guide==='boolean')opt.guide=o.guide;if([0,1,2].includes(o.hand))opt.hand=o.hand;if(typeof o.eye==='boolean')opt.theme=o.eye?0:4;if(o.theme>=0&&o.theme<TH.length)opt.theme=o.theme|0;if([0,1,2,3].includes(o.lay)&&o.lv===2)opt.lay=o.lay;if(typeof o.pad==='boolean')opt.pad=o.pad}catch(e){}
 const HAND=['無','我（收到攻擊 ×1.5）','對手（收到攻擊 ×1.5）'];
 function showOpt(){$('oGuide').textContent='‹  '+(opt.guide?'有':'無')+'  ›';$('oHand').textContent='‹  '+['無','我','對手'][opt.hand]+'  ›';$('oHand').title=HAND[opt.hand];$('oLay').textContent='‹  '+LAY[opt.lay]+'  ›';$('oPad').textContent='‹  '+(opt.pad?'按鈕':'手指滑動')+'  ›';document.body.classList.toggle('nopad',!opt.pad);if(typeof fit==='function'&&mode)try{fit()}catch(e){}applyTheme();$('oEye').textContent='‹  '+TH[opt.theme].n+'  ›';try{localStorage.setItem('zz6opt',JSON.stringify(opt))}catch(e){}}
 $('oGuide').onclick=()=>{opt.guide=!opt.guide;showOpt()};
