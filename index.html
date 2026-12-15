@@ -96,6 +96,13 @@ body.eye .big{background:#6fa9a1;color:#10201e;box-shadow:0 3px 0 #33504c}
 body.eye .big.alt,body.eye .mini{background:#2e3240;color:var(--ink);box-shadow:0 3px 0 #11131a}
 body.eye .sel{background:rgba(255,255,255,.06)}
 body.eye .ov{background:rgba(8,9,14,.7)}
+body.stk main{display:grid;grid-template-columns:auto auto;grid-template-areas:"opp opp" "me side";gap:8px;justify-content:center;align-content:end}
+body.stk #boards{display:contents}
+body.stk #cv1{grid-area:me}
+body.stk #oppBox{grid-area:opp;justify-self:end;flex-direction:row;align-items:flex-end;gap:8px}
+body.stk #oppName{max-width:90px;white-space:normal;height:auto;font-size:14px;margin-bottom:6px}
+body.stk #side{grid-area:side;flex-direction:column;align-self:end}
+body.stk #side .nb{flex-direction:column;gap:6px;padding:8px 10px;align-items:center;text-align:center}
 </style>
 </head>
 <body>
@@ -838,6 +845,16 @@ function fit(){
     if(solo){w1=Math.max(140,Math.min(avW,avH/AR))}
     else{w1=Math.min((avW-10)/2,(avH-18)/AR);w2=w1}
   }else{
+    document.body.classList.remove('stk');
+    const avH0=innerHeight-$('top').offsetHeight-$('pad').offsetHeight-22;
+    if(!solo){
+      document.body.classList.add('stk');$('side').style.width='';
+      const sw=$('side').offsetWidth,avW0=Math.min(innerWidth,760)-24;
+      let a=Math.min(avW0-sw-8,(avH0-8)/(1.8*AR)),b=Math.min(a*.8,avW0-70);
+      const sbs=(avW0-8)/2,sbsH=Math.min(sbs,(avH0-110)/AR);
+      if(b>=sbsH*.97){size(cv1,a,a*AR);size(cv2,b,b*AR);$('side').style.height='';return}
+      document.body.classList.remove('stk');
+    }
     const avH=innerHeight-$('top').offsetHeight-$('pad').offsetHeight-16;
     const avW=Math.min(innerWidth,760)-24;
     const bh=avH-$('side').offsetHeight-8;
