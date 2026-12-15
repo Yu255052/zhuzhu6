@@ -1030,14 +1030,17 @@ function loadJs(src){return new Promise((res,rej)=>{const e=document.createEleme
 function mqttApi(){return{join:async name=>{
   if(!window.mqtt)await loadJs('mqtt.min.js');
   const id=Math.random().toString(36).slice(2,10),topic='zhuzhu6-v1/'+name;
-  const cli=window.mqtt.connect(window.ZZ6_BROKER||'wss://broker.hivemq.com:8884/mqtt',{clientId:'zz6_'+id,clean:true,connectTimeout:9000,reconnectPeriod:2000});
-  await new Promise((res,rej)=>{const t=setTimeout(()=>{cli.end(true);rej({code:'連不上伺服器'})},10000);cli.once('connect',()=>{clearTimeout(t);res()})});
+  const BR=window.ZZ6_BROKER?[window.ZZ6_BROKER]:['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt','wss://test.mosquitto.org:8081/mqtt'];
+  const clis=BR.map((u,i)=>{try{return window.mqtt.connect(u,{clientId:'zz6_'+id+'_'+i,clean:true,connectTimeout:8000,reconnectPeriod:3000})}catch(e){return null}}).filter(Boolean);
+  const live=()=>clis.filter(c=>c.connected);
+  const cli={publish:(t,m)=>live().forEach(c=>{try{c.publish(t,m)}catch(e){}}),end:f=>clis.forEach(c=>{try{c.end(f)}catch(e){}})};
+  await new Promise((res,rej)=>{const t=setTimeout(()=>{if(!live().length){cli.end(true);rej({code:'連不上伺服器（網路可能擋住了）'})}},12000);clis.forEach(c=>c.on('connect',()=>{c.subscribe(topic);clearTimeout(t);res()}))});
   const others=new Map(),cbs=new Set();const mine={};let lastPub=0,timer=null;
   const fire=()=>cbs.forEach(f=>{try{f()}catch(e){}});
-  cli.subscribe(topic);
-  cli.on('message',(t,buf)=>{let m;try{m=JSON.parse(buf.toString())}catch(e){return}if(!m||m.id===id||typeof m.id!=='string')return;
+  const onMsg=(t,buf)=>{let m;try{m=JSON.parse(buf.toString())}catch(e){return}if(!m||m.id===id||typeof m.id!=='string')return;
     if(m.bye){if(others.delete(m.id))fire();return}
-    const o=others.get(m.id)||{peer:m.id};o.presence=m.p&&typeof m.p==='object'?m.p:{};o.seen=Date.now();others.set(m.id,o);fire()});
+    const o=others.get(m.id)||{peer:m.id};o.presence=m.p&&typeof m.p==='object'?m.p:{};o.seen=Date.now();others.set(m.id,o);fire()};
+  clis.forEach(c=>c.on('message',onMsg));
   const pub=()=>{lastPub=Date.now();try{cli.publish(topic,JSON.stringify({id,p:mine}))}catch(e){}};
   const hb=setInterval(()=>{pub();const now=Date.now();let ch=false;for(const[k,o]of others)if(now-o.seen>9000){others.delete(k);ch=true}if(ch)fire()},1500);
   return{
