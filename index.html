@@ -99,7 +99,8 @@ body.stk main{display:grid;grid-template-columns:auto auto;grid-template-areas:"
 body.stk #boards{display:contents}
 body.stk #cv1{grid-area:me}
 body.stk #oppBox{grid-area:opp;justify-self:end;flex-direction:row;align-items:flex-end;gap:8px}
-body.stk #oppName{max-width:90px;white-space:normal;height:auto;font-size:14px;margin-bottom:6px}
+body.stk #oppName{max-width:110px;white-space:normal;height:auto;font-size:17px;font-weight:800;align-self:center}
+body.stk #top{padding:2px 0}body.stk h1{font-size:21px}body.stk .ib{width:38px;height:38px}body.stk #pad{padding:6px 0 8px}body.stk #pad button{height:54px}
 body.stk #side{grid-area:side;flex-direction:column;align-self:end}
 body.stk #side .nb{flex-direction:column;gap:6px;padding:8px 10px;align-items:center;text-align:center}
 </style>
@@ -860,7 +861,7 @@ function fit(){
     const avH0=innerHeight-$('top').offsetHeight-$('pad').offsetHeight-22;
     if(!solo&&opt.lay>0){
       document.body.classList.add('stk');$('side').style.width='';
-      const sw=$('side').offsetWidth,avW0=Math.min(innerWidth,760)-24,k=opt.lay===1?.8:.55;
+      const sw=$('side').offsetWidth,avW0=Math.min(innerWidth,760)-24,k=opt.lay===1?.8:.75;
       const a=Math.min(avW0-sw-8,(avH0-8)/((1+k)*AR)),b=Math.min(a*k,avW0-70);
       size(cv1,a,a*AR);size(cv2,b,b*AR);$('side').style.height='';return;
     }
