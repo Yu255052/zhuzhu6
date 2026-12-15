@@ -441,14 +441,14 @@ function garbage(p){
     if(q.t==='n')break;
     if(q.t==='line'){
       const gid=++uid;let k=0;
-      for(const r of[16,15])for(let X=r&1;X<XW&&k<q.n;X+=2){if(p.g[r][X])continue;const b=mk(Math.random()*NCOL|0);b.gid=gid;b.stk=Math.random()<.12;b.px=X;b.py=r+2+wave*2.4;p.g[r][X]=b;k++}
+      for(const r of[16,15])for(let X=r&1;X<XW&&k<q.n;X+=2){if(p.g[r][X])continue;const b=mk(Math.random()*NCOL|0);b.gid=gid;b.stk=Math.random()<.05;b.px=X;b.py=r+2+wave*2.4;p.g[r][X]=b;k++}
       takePend(p,Math.max(k,Math.min(q.n,19)));budget-=19;
     }else{
       const P2=GPAT[q.t];let used=0;
       for(const x0 of P2.w.slice().sort(()=>Math.random()-.5)){
         if(!p.pq.length||p.pq[0]!==q||budget<=0)break;
         const X0=Math.min(x0+(Math.random()*2|0)*2,q.t==='ring'?14:12),gid=++uid;let k=0;
-        for(const[dr,dx]of P2.c){if(k>=q.n)break;const r=14+dr,X=X0+dx;if(!valid(r,X)||p.g[r][X])continue;const b=mk(Math.random()*NCOL|0);b.gid=gid;b.stk=Math.random()<.3;b.px=X;b.py=r+2+wave*2.4;p.g[r][X]=b;k++}
+        for(const[dr,dx]of P2.c){if(k>=q.n)break;const r=14+dr,X=X0+dx;if(!valid(r,X)||p.g[r][X])continue;const b=mk(Math.random()*NCOL|0);b.gid=gid;b.stk=Math.random()<.05;b.px=X;b.py=r+2+wave*2.4;p.g[r][X]=b;k++}
         const t=Math.min(q.n,P2.c.length);takePend(p,t);budget-=t;used++;
       }
       if(!used)break;
